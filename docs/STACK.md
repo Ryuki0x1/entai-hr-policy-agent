@@ -10,7 +10,6 @@
 | Model API | Gemini Interactions REST API | One grounded answer call, structured JSON and source IDs; key stays server-side |
 | Frontend | HTML, CSS, JavaScript and daisyUI 5.8.3 | Responsive policy workspace, mode selection and expandable source evidence |
 | Testing | Python unittest | Deterministic storage, adapter, orchestration, HTTP and CLI tests |
-| Coding workflow | Codex lead and Terra/Luna workers | Bounded implementation and independent review |
 
 LangGraph orchestrates the existing read-only answer path. It is a fixed graph, not an autonomous tool-using agent; the separate prepare, review and confirm request flow remains outside it. LangGraph installs LangChain Core and LangSmith as dependencies. The application explicitly disables hosted LangSmith tracing during graph invocation, including when tracing is enabled in the inherited environment. React, shadcn, Cult UI and Rare UI are not installed.
 

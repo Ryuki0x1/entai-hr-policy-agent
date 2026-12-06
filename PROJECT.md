@@ -5,7 +5,7 @@ Build a credible, extensible demonstration of applied AI engineering: agents, re
 ## User goals and boundaries
 
 - Demonstrate one coherent business workflow, cited policy answers, controlled actions, and measurable reliability. Use synthetic data and local development by default.
-- No paid APIs, purchases, or upgrades without explicit user authorization. Verify current quotas, terms, and model capabilities before relying on a free service. Codex subscription access does not establish API access.
+- No paid APIs, purchases, or upgrades without explicit user authorization. Verify current quotas, terms, and model capabilities before relying on a free service.
 - Protect credentials and existing services. Treat documents and model outputs as untrusted. Enforce permissions, validate tool inputs, and require explicit approval for consequential actions.
 - The software should be understandable to a beginner and useful as portfolio evidence. State what was implemented, tested, and not verified; no small eval suite proves the absence of hallucinations.
 

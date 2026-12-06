@@ -6,7 +6,7 @@
 
 [![Offline checks](https://github.com/Ryuki0x1/entai-hr-policy-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Ryuki0x1/entai-hr-policy-agent/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/Python-3.11%2B-333333?style=flat-square) ![LangGraph](https://img.shields.io/badge/Workflow-LangGraph-333333?style=flat-square) ![SQLite](https://img.shields.io/badge/Retrieval-SQLite%20FTS5-333333?style=flat-square) ![Gemini](https://img.shields.io/badge/Reasoning-Gemini%20optional-333333?style=flat-square) ![Demo](https://img.shields.io/badge/Data-fictional-333333?style=flat-square)
 
-[Explore the demo](#try-the-hr-demo) · [Workflow](#how-it-works) · [Evaluation](#evaluation) · [Use with your AI agent](#use-with-your-ai-agent)
+[Explore the demo](#try-the-hr-demo) · [Workflow](#how-it-works) · [Evaluation](#evaluation)
 
 </div>
 
@@ -132,17 +132,7 @@ Run `python -m core.retrieval_review` and `python -m core.retrieval_review_v2` f
 - Keyword search is not semantic search. Improve recall and precision using independently labelled cases before choosing embeddings or hybrid retrieval.
 - The snapshot UI returns excerpts, not model answers. Customer onboarding, safe document lifecycle and independently reviewed claim-level evaluation remain future work.
 
-Read [software and evidence](docs/STACK.md), [fictional company](docs/FICTIONAL-COMPANY.md), [project goals](PROJECT.md), and [agent workflow](WORKFLOW.md) for details.
-
-## Use with your AI agent
-
-```text
-Read PROJECT.md, AGENTS.md and README.md first. Keep all data fictional and
-avoid paid services. Explain the current LangGraph, SQLite retrieval, separate
-request review and snapshot boundaries. Propose a small change, verify it with
-offline checks, and document evidence and remaining limitations. Never add real
-employee data or enable an external action without explicit authorization.
-```
+Read [software and evidence](docs/STACK.md), [fictional company](docs/FICTIONAL-COMPANY.md), and [project goals](PROJECT.md) for details.
 
 <div align="center">
 
