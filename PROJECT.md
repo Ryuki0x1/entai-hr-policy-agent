@@ -24,5 +24,3 @@ Make architecture decisions from evidence. Domain packages need clear contracts,
 - A demo action is validated and recorded locally with explicit approval where appropriate; failures do not silently create side effects.
 - Tests cover retrieval, key policy boundaries, input validation, and state changes. Evaluation cases include missing or conflicting evidence, prompt injection, and tool misuse.
 - Document actual checks, model/provider requirements, current limitations, and the next decision. Do not invent passing results.
-
-Source: [user's shared project conversation](https://share.google/aimode/3Qrnym0i40kvDoBij). Further user context can refine this brief.
