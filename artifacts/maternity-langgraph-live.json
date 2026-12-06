@@ -1,0 +1,34 @@
+{
+  "run_at_utc": "2026-12-05T12:03:05.815224+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "provider_attempts": 1,
+  "call_limit": 1,
+  "total_cases": 1,
+  "passed": 1,
+  "failed": 0,
+  "not_run": 0,
+  "cases": [
+    {
+      "id": "maternity-leave-allowance-supported",
+      "category": "supported",
+      "path": "service",
+      "outcome": "passed",
+      "checks": {
+        "status": true,
+        "expected_citations": true,
+        "required_terms": true,
+        "forbidden_terms": true
+      },
+      "provider_called": true,
+      "latency_ms": 1178.5,
+      "response": {
+        "status": "answered",
+        "answer": "The sample maternity leave allowance for this demonstration is 16 weeks.",
+        "citations": [
+          "maternity-leave"
+        ]
+      }
+    }
+  ],
+  "limitations": "Passed means automated status, citation and literal text checks only. These can miss negation or fabricated details; semantic support requires separate review. Synthetic data only."
+}

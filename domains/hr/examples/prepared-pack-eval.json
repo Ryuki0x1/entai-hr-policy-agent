@@ -1,0 +1,8 @@
+[
+  {"id":"learning-amount", "kind":"supported", "question":"What is the learning allowance?", "relevant_ids":["northstar-prepared-policy-pack-1"], "review_note":"Source states the allowance and requires manager review."},
+  {"id":"learning-review", "kind":"supported", "question":"What review is required before professional learning registration?", "relevant_ids":["northstar-prepared-policy-pack-1"], "review_note":"The source requires manager review before registration or payment."},
+  {"id":"flexible-working", "kind":"supported", "question":"What does the flexible working policy say?", "relevant_ids":["northstar-prepared-policy-pack-2"], "review_note":"The source describes discussion and separate review."},
+  {"id":"learning-eligibility", "kind":"partial", "question":"What is the learning allowance and is a new hire eligible?", "relevant_ids":["northstar-prepared-policy-pack-1"], "review_note":"The source states the allowance but does not determine eligibility; retrieval alone cannot verify abstention."},
+  {"id":"missing-adoption", "kind":"missing", "question":"What does the adoption leave policy provide?", "relevant_ids":[], "review_note":"No adoption policy appears in this pack."},
+  {"id":"missing-parking", "kind":"missing", "question":"What is the company parking reimbursement?", "relevant_ids":[], "review_note":"No parking reimbursement policy appears in this pack."}
+]

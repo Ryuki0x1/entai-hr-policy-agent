@@ -1,0 +1,12 @@
+[
+  {"id":"vacation-next-year", "question":"Can unused vacation be saved for next year?", "relevant_ids":["annual-leave"], "kind":"supported"},
+  {"id":"sick-notification", "question":"Who should I tell if I am ill?", "relevant_ids":["sick-leave"], "kind":"supported"},
+  {"id":"overnight-domestic", "question":"What is the lodging limit for a domestic overnight stay?", "relevant_ids":["hotel-accommodation"], "kind":"supported"},
+  {"id":"international-dinner", "question":"How much can I spend on dinner during an overseas conference?", "relevant_ids":["meals"], "kind":"supported"},
+  {"id":"carry-expiry", "question":"When will carried leave expire?", "relevant_ids":["annual-leave"], "kind":"supported"},
+  {"id":"flight-and-hotel", "question":"What are the international flight and hotel caps?", "relevant_ids":["travel-flight-caps", "hotel-accommodation"], "kind":"multi_policy"},
+  {"id":"adoption-days", "question":"How many days of adoption leave are allowed each year?", "relevant_ids":[], "kind":"absent_topic"},
+  {"id":"bereavement-amount", "question":"How many bereavement leave days can I take?", "relevant_ids":[], "kind":"absent_topic"},
+  {"id":"commuter-reimbursement", "question":"Does the company pay for my train commute?", "relevant_ids":[], "kind":"absent_topic"},
+  {"id":"maternity-eligibility", "question":"How many weeks of maternity leave do I receive, and is a new hire eligible?", "relevant_ids":["maternity-leave"], "kind":"partial_support"}
+]

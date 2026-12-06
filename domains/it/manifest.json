@@ -1,0 +1,6 @@
+{
+  "id": "it",
+  "name": "IT",
+  "description": "Synthetic IT help desk policy examples for retrieval and evaluation.",
+  "policies": "policies.json"
+}

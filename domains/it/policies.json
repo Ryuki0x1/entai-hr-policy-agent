@@ -1,0 +1,37 @@
+[
+  {
+    "id": "it-password-reset",
+    "title": "Password reset (synthetic sample)",
+    "text": "SYNTHETIC SAMPLE POLICY — not an employer rule or security standard. For this demonstration only, use the self-service password reset portal and complete its identity verification steps to reset a password. Never share your password with anyone, including service desk staff. If you cannot access the portal, contact the service desk for help.",
+    "source": "domains/it/policies.json#it-password-reset",
+    "version": "2026-01 synthetic"
+  },
+  {
+    "id": "it-lost-device-reporting",
+    "title": "Lost device reporting (synthetic sample)",
+    "text": "SYNTHETIC SAMPLE POLICY — not an employer rule or security standard. For this demonstration only, report a lost or stolen company device to the service desk immediately. Provide the device type, last known location, and approximate time it was lost if known. This policy does not confirm or promise that a remote wipe has been performed; ask the service desk for current status.",
+    "source": "domains/it/policies.json#it-lost-device-reporting",
+    "version": "2026-01 synthetic"
+  },
+  {
+    "id": "it-software-installation-approval",
+    "title": "Software installation approval (synthetic sample)",
+    "text": "SYNTHETIC SAMPLE POLICY — not an employer rule or security standard. For this demonstration only, submit a software installation request to the service desk for review and approval before installation. Include the software name, business purpose, and device. Submitting a request does not approve it, and this policy does not execute or confirm any installation.",
+    "source": "domains/it/policies.json#it-software-installation-approval",
+    "version": "2026-01 synthetic"
+  },
+  {
+    "id": "it-vpn-access",
+    "title": "VPN access (synthetic sample)",
+    "text": "SYNTHETIC SAMPLE POLICY — not an employer rule or security standard. For this demonstration only, VPN access is for company-managed devices and requires multi-factor authentication (MFA). If your company-managed device or MFA is not working, contact the service desk. This policy does not grant or change VPN access.",
+    "source": "domains/it/policies.json#it-vpn-access",
+    "version": "2026-01 synthetic"
+  },
+  {
+    "id": "it-hardware-requests",
+    "title": "Hardware requests (synthetic sample)",
+    "text": "SYNTHETIC SAMPLE POLICY — not an employer rule or purchasing commitment. For this demonstration only, submit a hardware request to the service desk with the equipment needed and its business purpose. The request will be reviewed; submission does not guarantee approval, availability, or a delivery date.",
+    "source": "domains/it/policies.json#it-hardware-requests",
+    "version": "2026-01 synthetic"
+  }
+]

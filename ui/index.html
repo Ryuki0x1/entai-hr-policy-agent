@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>entAI</title>
+  <link rel="stylesheet" href="/vendor/daisyui.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Workspace information">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M17.2 3.5c.6 5.4-3.7 6.4-3.4 10.4-1.7-.6-2.3-2-2.5-3.5C7.9 13.1 6.4 16 6.8 19.8c.5 5.1 4.4 8.7 9.4 8.7s9-3.6 9-8.5c0-4.6-2.9-8.7-8-16.5Z" fill="currentColor"/><path d="M16.3 16c-2.8 2.6-4 4.3-3.4 6.4.4 1.5 1.7 2.5 3.4 2.5s3.2-1.2 3.2-2.9c0-2-1.4-3.9-3.2-6Z" fill="#A14220"/></svg></span><div><strong>entAI</strong><small>HR &amp; IT policy assistant</small></div></div>
+      <div class="side-content">
+        <p class="side-label">Your workspace</p>
+        <div class="active-nav"><span class="nav-icon" aria-hidden="true">✦</span> Ask a policy question</div>
+        <a class="side-link" href="#import-panel">Review a demo policy</a>
+        <div class="side-rule"></div>
+        <p class="side-label">Try asking</p>
+        <div class="examples" id="examples"></div>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot" aria-hidden="true"></span><div><strong id="demo-company">Demo workspace</strong><p>Synthetic company and policies</p></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div>Workspace <span aria-hidden="true">/</span> <strong>Policy questions</strong></div><span class="badge demo-badge">Synthetic demo</span></header>
+      <div class="content">
+        <div class="intro"><div class="intro-icon" aria-hidden="true"><span>?</span></div><div><p class="eyebrow">YOUR WORKSPACE / POLICY ASSISTANT</p><h1>How can we help?</h1><p>Find answers in your workplace policies or prepare an HR request.</p></div></div>
+        <section class="card ask-panel" aria-labelledby="ask-heading">
+          <div class="panel-heading"><div><h2 id="ask-heading">Ask a question</h2><p>Use a specific question for a more useful result.</p></div></div>
+          <form id="ask-form">
+            <div class="domain-field"><label for="domain">Policy area</label><select class="select" id="domain" name="domain" disabled><option value="">Loading policy areas…</option></select><p id="domain-description" class="domain-description"></p></div>
+            <label for="question">Your question</label>
+            <textarea class="textarea" id="question" name="question" aria-describedby="form-error" rows="3" maxlength="2000" required placeholder="For example, how do I request annual leave?"></textarea>
+            <div class="form-bottom"><fieldset><legend>Response mode</legend><div class="mode-options"><label><input class="radio" type="radio" name="mode" value="baseline" checked><span><strong>Policy excerpts</strong><small>Find relevant source text</small></span></label><label><input class="radio" type="radio" name="mode" value="model"><span><strong>AI answer</strong><small id="model-status">Checking model availability…</small></span></label></div></fieldset><button id="submit" class="btn submit" type="submit" disabled>Find an answer <span aria-hidden="true">↗</span></button></div>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+          </form>
+        </section>
+        <section id="result" class="card result" aria-labelledby="result-heading" hidden>
+          <div class="result-header"><div><h2 id="result-heading">Policy answer</h2></div><span id="result-status" class="badge result-status"></span></div>
+          <p id="answer" class="answer"></p><p id="answer-note" class="answer-note" hidden>AI answers can be wrong. Review the source text before relying on them.</p>
+          <div class="sources-heading"><h3>Supporting sources</h3><span id="source-count"></span></div><div id="sources" class="sources"></div><p id="timing" class="timing"></p>
+        </section>
+        <section id="hr-panel" class="card hr-panel" aria-labelledby="hr-heading" hidden>
+          <div class="panel-heading"><div><p class="section-label">HR WORKSPACE</p><h2 id="hr-heading">Prepare a request</h2><p>Create a local demo request and review its details before confirming.</p></div><span class="step-badge">01 / 02</span></div>
+          <form id="hr-form">
+            <div class="hr-fields"><div><label for="employee-id">Demo identity</label><select id="employee-id" class="select"><option value="SYN001">SYN001 — Sample employee</option><option value="SYN002">SYN002 — Sample employee</option></select></div><div class="field-hint">Only fictional identities are available in this workspace.</div></div>
+            <label for="hr-summary">Request summary</label><textarea id="hr-summary" class="textarea" rows="3" maxlength="500" required placeholder="Briefly describe the request using fictional information."></textarea><div class="field-bottom"><span>Up to 500 characters</span><button id="hr-prepare" class="btn submit" type="submit">Prepare for review <span aria-hidden="true">↗</span></button></div>
+          </form>
+          <div id="hr-review" class="review" hidden><div class="review-head"><div><p class="section-label">REVIEW BEFORE CONFIRMING</p><h3>Confirm request</h3></div><span class="step-badge">02 / 02</span></div><p>Check the exact proposal below. Confirming records this request locally.</p><dl class="review-details"><div><dt>Request ID</dt><dd id="review-id"></dd></div><div><dt>Employee ID</dt><dd id="review-employee"></dd></div><div><dt>Summary</dt><dd id="review-summary"></dd></div><div><dt>Digest</dt><dd id="review-digest" class="digest"></dd></div></dl><button id="hr-confirm" class="btn submit" type="button">Confirm request</button></div>
+          <p id="hr-message" class="hr-message" role="status" aria-live="polite"></p>
+          <div class="requests-head"><div><h3>Recent requests</h3><p>Requests recorded in this local demo.</p></div><button type="button" id="hr-refresh" class="btn secondary">Refresh</button></div><div id="hr-requests" class="requests"><p class="muted">Loading requests…</p></div>
+        </section>
+        <section id="import-panel" class="card import-panel" aria-labelledby="import-heading">
+          <div class="panel-heading"><div><h2 id="import-heading">Review a demo policy</h2><p>Preview a fictional text or Markdown file before downloading a candidate policy file.</p></div><span class="step-badge">Fictional data only</span></div>
+          <p class="import-note">This preview does not add policies to the assistant or train a model. Do not use real company or personal information.</p>
+          <form id="import-form">
+            <div class="import-fields">
+              <div><label for="import-file">Fictional policy file</label><input id="import-file" class="import-file" type="file" accept=".md,.txt,text/plain,text/markdown" aria-describedby="import-file-hint" required><p id="import-file-hint" class="field-help">One UTF-8 .txt or .md file, up to 256 KB.</p></div>
+              <div><label for="import-version">Version label</label><input id="import-version" class="import-input" type="text" maxlength="100" value="2026-01 fictional" required></div>
+            </div>
+            <label class="import-attest"><input id="import-fictional" type="checkbox" required><span>I confirm this file contains fictional data only.</span></label>
+            <button id="import-preview-button" class="btn secondary import-action" type="submit">Preview sections</button>
+          </form>
+          <p id="import-message" class="hr-message" role="status" aria-live="polite"></p>
+          <div id="import-review" class="import-review" hidden>
+            <div class="import-review-heading"><div><h3>Review extracted sections</h3><p>Check the complete text, source lines, version and any warnings before downloading.</p></div><span id="import-count" class="step-badge"></span></div>
+            <div id="import-warnings" class="import-warnings"></div>
+            <div id="import-sections" class="import-sections"></div>
+            <div class="import-download"><p>Save this candidate to your computer or publish it to the separate fictional workspace below. Neither changes the policies used by the main assistant.</p><div class="snapshot-actions"><button id="import-download" class="btn secondary" type="button">Download candidate</button><button id="snapshot-publish" class="btn submit" type="button" disabled>Publish reviewed version</button></div></div>
+          </div>
+        </section>
+        <section id="snapshot-panel" class="card snapshot-panel" aria-labelledby="snapshot-heading">
+          <div class="panel-heading"><div><h2 id="snapshot-heading">Fictional policy workspace</h2><p>Publish a reviewed demo policy, compare versions, and search the selected version.</p></div><span class="step-badge">Separate from HR assistant</span></div>
+          <p class="snapshot-description">Only fictional documents belong here. This workspace searches the selected version for matching text; it does not change the policies used in “Ask a question”.</p>
+          <p id="snapshot-availability" class="snapshot-availability" role="status" aria-live="polite">Checking workspace…</p>
+          <div id="snapshot-controls" hidden>
+            <div class="snapshot-selector">
+              <div><label for="snapshot-select">Saved policy version</label><select id="snapshot-select" class="select" disabled><option value="">No saved versions</option></select></div>
+              <button id="snapshot-activate" class="btn secondary" type="button" disabled>Make active</button>
+            </div>
+            <div class="snapshot-current"><p id="snapshot-active" class="field-help"></p><button id="snapshot-refresh" class="btn secondary" type="button">Refresh versions</button></div>
+            <p id="snapshot-damaged" class="snapshot-warning" role="status" hidden></p>
+            <p id="snapshot-message" class="hr-message" role="status" aria-live="polite"></p>
+            <form id="snapshot-ask-form">
+              <label for="snapshot-question">Search this version</label>
+              <textarea id="snapshot-question" class="textarea" rows="2" maxlength="2000" placeholder="For example, what is the learning allowance?" required></textarea>
+              <div class="snapshot-search-footer"><span>Keyword search may miss relevant text or return unrelated passages. Review the excerpts; no AI answer is generated.</span><button id="snapshot-search" class="btn submit" type="submit" disabled>Find excerpts</button></div>
+            </form>
+            <div id="snapshot-result" class="snapshot-result" hidden>
+              <h3>Matching excerpts</h3><p id="snapshot-result-version" class="field-help"></p><p id="snapshot-answer" class="snapshot-answer"></p><p class="field-help">Source lines refer to the imported file. Check each excerpt and any original source references it contains.</p><div id="snapshot-sources" class="sources"></div>
+            </div>
+          </div>
+        </section>
+        <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+        <footer class="content-footer"><span class="footer-mark" aria-hidden="true">i</span><p>This is a demonstration using fictional policies. Do not enter personal or sensitive information.</p></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[
+  {
+    "employee_id": "SYN001",
+    "name": "Mira Vale",
+    "department": "Product",
+    "role": "Product Designer",
+    "work_arrangement": "Remote",
+    "manager_role": "Product Manager",
+    "manager_id": "ORG001",
+    "reviewer_id": "ORG003",
+    "demo_context": "Planning annual leave around a product release.",
+    "annual_leave_balance_days": 11
+  },
+  {
+    "employee_id": "SYN002",
+    "name": "Elias Rowan",
+    "department": "Customer Operations",
+    "role": "Customer Success Specialist",
+    "work_arrangement": "Hybrid",
+    "manager_role": "Customer Success Manager",
+    "manager_id": "ORG002",
+    "reviewer_id": "ORG003",
+    "demo_context": "Preparing for a domestic customer workshop.",
+    "annual_leave_balance_days": 9
+  }
+]

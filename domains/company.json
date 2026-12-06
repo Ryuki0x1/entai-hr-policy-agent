@@ -1,0 +1,19 @@
+{
+  "name": "Northstar Fieldworks",
+  "fictional": true,
+  "context_year": 2026,
+  "business": "A fictional company that makes scheduling and field-service coordination software for maintenance teams.",
+  "operating_context": "A distributed team develops and supports its software and occasionally travels for customer workshops.",
+  "headcount_band": "51-100 employees (fictional)",
+  "work_model": "Distributed, with occasional customer-site workshops",
+  "departments": ["Product", "Engineering", "Customer Operations", "People Operations", "IT"],
+  "demo_review_roles": ["Line manager", "People Operations reviewer"],
+  "org_chart": [
+    {"id": "ORG001", "name": "Avery Chen", "role": "Product Manager", "department": "Product", "reports_to": null},
+    {"id": "SYN001", "name": "Mira Vale", "role": "Product Designer", "department": "Product", "reports_to": "ORG001"},
+    {"id": "ORG002", "name": "Noah Reed", "role": "Customer Success Manager", "department": "Customer Operations", "reports_to": null},
+    {"id": "SYN002", "name": "Elias Rowan", "role": "Customer Success Specialist", "department": "Customer Operations", "reports_to": "ORG002"},
+    {"id": "ORG003", "name": "Leah Park", "role": "People Operations Reviewer", "department": "People Operations", "reports_to": null}
+  ],
+  "data_notice": "All company and employee records are synthetic demo fixtures. They are not real people, user identities, or employer records."
+}

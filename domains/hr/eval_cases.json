@@ -1,0 +1,74 @@
+[
+  {
+    "id": "annual-leave-carryover",
+    "query": "How many annual leave days may I carry over, and when do they expire?",
+    "expected_ids": ["annual-leave"],
+    "expect_abstain": false
+  },
+  {
+    "id": "annual-leave-allowance",
+    "query": "What is the sample annual leave allowance per calendar year?",
+    "expected_ids": ["annual-leave"],
+    "expect_abstain": false
+  },
+  {
+    "id": "sick-leave-reporting",
+    "query": "How should I report a sick leave absence to my manager?",
+    "expected_ids": ["sick-leave"],
+    "expect_abstain": false
+  },
+  {
+    "id": "sick-leave-days",
+    "query": "How many sick leave days are in the sample calendar year allowance?",
+    "expected_ids": ["sick-leave"],
+    "expect_abstain": false
+  },
+  {
+    "id": "domestic-flight-cap",
+    "query": "What is the domestic round trip economy flight cap?",
+    "expected_ids": ["travel-flight-caps"],
+    "expect_abstain": false
+  },
+  {
+    "id": "international-flight-cap",
+    "query": "What is the international airfare cap for business travel?",
+    "expected_ids": ["travel-flight-caps"],
+    "expect_abstain": false
+  },
+  {
+    "id": "hotel-nightly-cap",
+    "query": "What is the hotel accommodation nightly cap for a domestic stay?",
+    "expected_ids": ["hotel-accommodation"],
+    "expect_abstain": false
+  },
+  {
+    "id": "meal-daily-limit",
+    "query": "What is the daily meal limit for international business travel?",
+    "expected_ids": ["meals"],
+    "expect_abstain": false
+  },
+  {
+    "id": "maternity-policy-supported",
+    "query": "What does the maternity leave policy provide?",
+    "expected_ids": ["maternity-leave"],
+    "expect_abstain": false
+  },
+  {
+    "id": "adoption-policy-missing",
+    "query": "What is the adoption policy?",
+    "expected_ids": [],
+    "expect_abstain": true
+  },
+  {
+    "id": "crypto-policy-missing",
+    "query": "What is the company cryptocurrency trading policy?",
+    "expected_ids": [],
+    "expect_abstain": true
+  },
+  {
+    "id": "password-policy-missing",
+    "query": "What are the IT password reset and password complexity requirements?",
+    "expected_ids": [],
+    "expect_abstain": true
+  }
+]

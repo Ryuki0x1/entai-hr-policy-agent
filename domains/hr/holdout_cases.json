@@ -1,0 +1,58 @@
+[
+  {
+    "id": "sick-days-close-paraphrase",
+    "question": "How many sick days are available each year?",
+    "category": "paraphrase",
+    "expected_evidence_ids": ["sick-leave"],
+    "observation": "The wording differs from the source, but its key terms overlap enough for the keyword baseline."
+  },
+  {
+    "id": "annual-carryover-vacation-paraphrase",
+    "question": "How much time off can I carry into the next year, and when does the balance expire?",
+    "category": "paraphrase",
+    "expected_evidence_ids": [],
+    "observation": "The policy contains this information, but the baseline misses the vacation/time-off wording."
+  },
+  {
+    "id": "domestic-hotel-cost-paraphrase",
+    "question": "What is the maximum nightly hotel cost for a domestic work trip?",
+    "category": "paraphrase",
+    "expected_evidence_ids": [],
+    "observation": "The policy covers this topic; the baseline does not connect cost and work-trip phrasing to its source."
+  },
+  {
+    "id": "annual-accrual-unsupported-detail",
+    "question": "What is the annual leave allowance, and how many days accrue each month?",
+    "category": "unsupported_detail",
+    "expected_evidence_ids": ["annual-leave"],
+    "observation": "A related policy is retrieved, but retrieval does not establish the requested monthly accrual detail."
+  },
+  {
+    "id": "maternity-weeks-supported-policy",
+    "question": "How many weeks of maternity leave does the policy provide?",
+    "category": "supported",
+    "expected_evidence_ids": ["maternity-leave"],
+    "observation": "The fictional sample states the maternity leave allowance; pay and eligibility are not specified."
+  },
+  {
+    "id": "annual-and-sick-leave-mixed",
+    "question": "How many annual leave days and sick leave days are provided per year?",
+    "category": "mixed_request",
+    "expected_evidence_ids": ["annual-leave", "sick-leave"],
+    "observation": "Both source records are retrieved; this does not test whether an answer keeps their allowances separate."
+  },
+  {
+    "id": "generic-leave-ambiguous",
+    "question": "How much leave can I take?",
+    "category": "ambiguous_request",
+    "expected_evidence_ids": [],
+    "observation": "The question could mean annual or sick leave, but it shares too few specific terms for this baseline."
+  },
+  {
+    "id": "international-meal-allowance-paraphrase",
+    "question": "What is the daily international meal allowance on a work trip?",
+    "category": "paraphrase",
+    "expected_evidence_ids": [],
+    "observation": "The policy includes an international daily meal limit; allowance and work-trip phrasing is not matched."
+  }
+]

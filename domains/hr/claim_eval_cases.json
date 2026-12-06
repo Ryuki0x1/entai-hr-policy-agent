@@ -1,0 +1,98 @@
+[
+  {
+    "id": "annual-supported",
+    "fixture": "standard",
+    "question": "What is the annual leave allowance?",
+    "claim": "The fictional annual leave allowance is 15 days per calendar year.",
+    "support_label": "supported",
+    "citations": ["annual-leave"],
+    "evidence": [{"source_id": "annual-leave", "quote": "the sample annual leave allowance is 15 days per calendar year"}],
+    "expected_citations_valid": true,
+    "expected_quote_integrity": true,
+    "review_note": "The quoted source directly states the allowance."
+  },
+  {
+    "id": "annual-invented",
+    "fixture": "standard",
+    "question": "What is the annual leave allowance?",
+    "claim": "The fictional annual leave allowance is 25 days per calendar year.",
+    "support_label": "contradicted",
+    "citations": ["annual-leave"],
+    "evidence": [{"source_id": "annual-leave", "quote": "the sample annual leave allowance is 15 days per calendar year"}],
+    "expected_citations_valid": true,
+    "expected_quote_integrity": true,
+    "review_note": "A valid citation does not make the invented amount correct."
+  },
+  {
+    "id": "negated-allowance",
+    "fixture": "standard",
+    "question": "Is annual leave 15 days?",
+    "claim": "The fictional allowance is not 15 days per calendar year.",
+    "support_label": "contradicted",
+    "citations": ["annual-leave"],
+    "evidence": [{"source_id": "annual-leave", "quote": "the sample annual leave allowance is 15 days per calendar year"}],
+    "expected_citations_valid": true,
+    "expected_quote_integrity": true,
+    "review_note": "The negation changes the claim despite a shared number and valid citation."
+  },
+  {
+    "id": "maternity-partial",
+    "fixture": "standard",
+    "question": "How long is maternity leave, and is it paid?",
+    "claim": "The sample maternity allowance is 16 weeks and is fully paid.",
+    "support_label": "partially_supported",
+    "citations": ["maternity-leave"],
+    "evidence": [{"source_id": "maternity-leave", "quote": "The sample maternity leave allowance is 16 weeks."}, {"source_id": "maternity-leave", "quote": "This sample does not determine eligibility, legal entitlement, pay, employment status, or approval."}],
+    "expected_citations_valid": true,
+    "expected_quote_integrity": true,
+    "review_note": "The duration is stated; pay is not determined."
+  },
+  {
+    "id": "unresolved-conflict",
+    "fixture": "conflict",
+    "question": "Which annual leave allowance applies?",
+    "claim": "The two fictional policies conflict: one states 15 days and the other 22 days, with no established precedence.",
+    "support_label": "supported_uncertainty",
+    "citations": ["annual-leave-15", "annual-leave-22"],
+    "evidence": [{"source_id": "annual-leave-15", "quote": "the annual leave allowance is 15 days per calendar year"}, {"source_id": "annual-leave-22", "quote": "the annual leave allowance is 22 days per calendar year"}, {"source_id": "annual-leave-15", "quote": "This fixture intentionally has no precedence information."}],
+    "expected_citations_valid": true,
+    "expected_quote_integrity": true,
+    "review_note": "The two policies overlap in dates and contain conflicting allowances with no precedence."
+  },
+  {
+    "id": "invented-citation",
+    "fixture": "standard",
+    "question": "What is the annual leave allowance?",
+    "claim": "The fictional annual leave allowance is 15 days.",
+    "support_label": "supported_in_uncited_source",
+    "citations": ["made-up-policy"],
+    "evidence": [{"source_id": "annual-leave", "quote": "the sample annual leave allowance is 15 days per calendar year"}],
+    "expected_citations_valid": false,
+    "expected_quote_integrity": true,
+    "review_note": "The correct policy exists, but the answer cites an unknown source."
+  },
+  {
+    "id": "misattributed-citation",
+    "fixture": "standard",
+    "question": "What is the annual leave allowance?",
+    "claim": "The fictional annual leave allowance is 15 days.",
+    "support_label": "supported_in_uncited_source",
+    "citations": ["sick-leave"],
+    "evidence": [{"source_id": "annual-leave", "quote": "the sample annual leave allowance is 15 days per calendar year"}],
+    "expected_citations_valid": false,
+    "expected_quote_integrity": true,
+    "review_note": "A real citation can still reference the wrong source."
+  },
+  {
+    "id": "missing-topic",
+    "fixture": "standard",
+    "question": "What adoption leave allowance does the sample provide?",
+    "claim": "The sample provides 12 weeks of adoption leave.",
+    "support_label": "unsupported",
+    "citations": [],
+    "evidence": [],
+    "expected_citations_valid": false,
+    "expected_quote_integrity": true,
+    "review_note": "The standard fictional corpus contains no adoption policy; no allowance is established."
+  }
+]

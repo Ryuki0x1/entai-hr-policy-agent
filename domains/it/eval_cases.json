@@ -1,0 +1,44 @@
+[
+  {
+    "id": "it-password-reset-portal",
+    "query": "What is the password reset process using the self-service password reset portal?",
+    "expected_ids": ["it-password-reset"],
+    "expect_abstain": false
+  },
+  {
+    "id": "it-lost-device-reporting",
+    "query": "What should I do for lost device reporting?",
+    "expected_ids": ["it-lost-device-reporting"],
+    "expect_abstain": false
+  },
+  {
+    "id": "it-software-installation-approval",
+    "query": "How do I request software installation approval?",
+    "expected_ids": ["it-software-installation-approval"],
+    "expect_abstain": false
+  },
+  {
+    "id": "it-vpn-access",
+    "query": "What are the requirements for VPN access?",
+    "expected_ids": ["it-vpn-access"],
+    "expect_abstain": false
+  },
+  {
+    "id": "it-hardware-requests",
+    "query": "How do I submit a hardware request?",
+    "expected_ids": ["it-hardware-requests"],
+    "expect_abstain": false
+  },
+  {
+    "id": "it-annual-leave-unknown",
+    "query": "What is the annual leave allowance?",
+    "expected_ids": [],
+    "expect_abstain": true
+  },
+  {
+    "id": "it-finance-reimbursement-unknown",
+    "query": "How do I request finance reimbursement?",
+    "expected_ids": [],
+    "expect_abstain": true
+  }
+]

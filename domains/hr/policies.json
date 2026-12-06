@@ -1,0 +1,44 @@
+[
+  {
+    "id": "annual-leave",
+    "title": "Annual leave (synthetic sample)",
+    "text": "SYNTHETIC SAMPLE POLICY — not an employer rule or legal guidance. For this demonstration only, the sample annual leave allowance is 15 days per calendar year. Up to 5 unused annual leave days may be carried over, and carried-over days expire on March 31. Submit annual leave requests to the manager for scheduling review. This sample does not determine employment status, eligibility, legal entitlement, or approval. Escalate questions about a real employee, local law, eligibility, exceptions, or disputed balances to HR.",
+    "source": "domains/hr/policies.json#annual-leave",
+    "version": "2026-01 synthetic"
+  },
+  {
+    "id": "sick-leave",
+    "title": "Sick leave (synthetic sample)",
+    "text": "SYNTHETIC SAMPLE POLICY — not an employer rule or legal guidance. For this demonstration only, the sample sick leave allowance is 8 days per calendar year. Notify your manager as soon as practical when sick leave is needed and record the absence through the normal HR process after returning. This sample does not determine employment status, eligibility, legal entitlement, medical status, or approval. Escalate questions about a real employee, local law, eligibility, medical documentation, exceptions, or disputed balances to HR.",
+    "source": "domains/hr/policies.json#sick-leave",
+    "version": "2026-01 synthetic"
+  },
+  {
+    "id": "maternity-leave",
+    "title": "Maternity leave (synthetic sample)",
+    "text": "SYNTHETIC SAMPLE POLICY — fictional demonstration only, not an employer rule or legal guidance. The sample maternity leave allowance is 16 weeks. This sample does not determine eligibility, legal entitlement, pay, employment status, or approval. Refer real employee questions, eligibility, pay, legal rights, and exceptions to HR.",
+    "source": "domains/hr/policies.json#maternity-leave",
+    "version": "2026-01 synthetic"
+  },
+  {
+    "id": "travel-flight-caps",
+    "title": "Business travel flight caps (synthetic sample)",
+    "text": "SYNTHETIC SAMPLE POLICY — not an employer rule or legal guidance. For this demonstration only, business travel flights use economy class. The sample airfare cap is USD 700 for a domestic round trip and USD 2,000 for an international round trip. Obtain manager approval before booking any flight above the applicable cap or any non-economy flight. This sample does not establish travel eligibility, employment status, reimbursement entitlement, or approval. Escalate real bookings, exceptions, unclear routes, or disputed expenses to the travel team or HR.",
+    "source": "domains/hr/policies.json#travel-flight-caps",
+    "version": "2026-01 synthetic"
+  },
+  {
+    "id": "hotel-accommodation",
+    "title": "Hotel accommodation caps (synthetic sample)",
+    "text": "SYNTHETIC SAMPLE POLICY — not an employer rule or legal guidance. For this demonstration only, business travel hotel accommodation is capped at USD 225 per night for domestic stays and USD 300 per night for international stays, before taxes. Obtain manager approval before booking a hotel above the applicable nightly cap. This sample does not establish travel eligibility, employment status, reimbursement entitlement, or approval. Escalate real bookings, accessibility needs, exceptions, or disputed hotel expenses to the travel team or HR.",
+    "source": "domains/hr/policies.json#hotel-accommodation",
+    "version": "2026-01 synthetic"
+  },
+  {
+    "id": "meals",
+    "title": "Business travel meal limits (synthetic sample)",
+    "text": "SYNTHETIC SAMPLE POLICY — not an employer rule or legal guidance. For this demonstration only, the sample business travel meal limit is USD 75 per travel day for domestic travel and USD 110 per travel day for international travel. Keep itemized meal receipts and submit them through the normal expense process. Get manager approval before exceeding the applicable daily meal limit. This sample does not establish travel eligibility, employment status, reimbursement entitlement, or approval. Escalate real claims, exceptions, or disputed meal expenses to the travel team or HR.",
+    "source": "domains/hr/policies.json#meals",
+    "version": "2026-01 synthetic"
+  }
+]

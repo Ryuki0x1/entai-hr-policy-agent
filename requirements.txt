@@ -1,0 +1,2 @@
+langgraph==1.2.25
+langsmith==0.16.8
