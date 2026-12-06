@@ -20,6 +20,22 @@ fetch('/api/demo-company').then(r => { if (!r.ok) throw new Error(); return r.js
   }
 }).catch(() => {});
 let domains = [];
+let askGeneration = 0;
+let askPending = false;
+
+function invalidateAsk() {
+  const hadResult = !result.hidden || askPending;
+  askGeneration += 1;
+  result.hidden = true;
+  error.hidden = true;
+  error.textContent = '';
+  if (hadResult) live.textContent = 'The question or response mode changed. Search again for an updated result.';
+}
+
+question.addEventListener('input', invalidateAsk);
+for (const input of form.querySelectorAll('input[name="mode"]')) {
+  input.addEventListener('change', invalidateAsk);
+}
 const exampleQuestions = {
   hr: [
     ['Annual leave allowance', 'What is the sample annual leave allowance per calendar year?'],
@@ -35,6 +51,7 @@ const exampleQuestions = {
 };
 
 function updateDomain() {
+  invalidateAsk();
   question.value = '';
   document.querySelector('#hr-panel').hidden = domain.value !== 'hr';
   result.hidden = true;
@@ -49,7 +66,7 @@ function updateDomain() {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
-    button.addEventListener('click', () => { question.value = text; question.focus(); });
+    button.addEventListener('click', () => { invalidateAsk(); question.value = text; question.focus(); });
     examples.append(button);
   }
 }
@@ -117,6 +134,7 @@ function renderSources(evidence, citations) {
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
+  if (askPending) return;
   const value = question.value.trim();
   if (!value) {
     error.textContent = 'Enter a question to continue.';
@@ -126,6 +144,8 @@ form.addEventListener('submit', async event => {
   }
   error.hidden = true;
   result.hidden = true;
+  const generation = ++askGeneration;
+  askPending = true;
   submit.disabled = true;
   const requestDomain = domain.value;
   domain.disabled = true;
@@ -140,7 +160,7 @@ form.addEventListener('submit', async event => {
     let data;
     try { data = await response.json(); } catch { throw new Error('The service returned an invalid response. Try again.'); }
     if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : 'The request could not be completed.');
-    if (domain.value !== requestDomain) return;
+    if (generation !== askGeneration || domain.value !== requestDomain) return;
     const answer = document.querySelector('#answer');
     const note = document.querySelector('#answer-note');
     document.querySelector('#result-heading').textContent = mode === 'model' ? 'Policy answer' : 'Policy excerpts';
@@ -157,11 +177,12 @@ form.addEventListener('submit', async event => {
     result.hidden = false;
     live.textContent = 'Result ready.';
   } catch (err) {
-    if (domain.value !== requestDomain) return;
+    if (generation !== askGeneration || domain.value !== requestDomain) return;
     error.textContent = err.message || 'Could not reach the policy service. Try again.';
     error.hidden = false;
     live.textContent = 'Could not complete the request.';
   } finally {
+    askPending = false;
     submit.disabled = false;
     domain.disabled = false;
     submit.textContent = 'Find an answer ↗';
@@ -271,6 +292,7 @@ hrConfirm.addEventListener('click', async () => {
     hrReview.hidden = true;
     hrForm.reset();
     hrMessage.textContent = 'Request confirmed and recorded locally.';
+    document.querySelector('#hr-summary').focus();
     await loadHrRequests();
   } catch (err) {
     hrMessage.textContent = err.message || 'Could not confirm the request. You can try again.';

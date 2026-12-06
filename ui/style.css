@@ -23,3 +23,8 @@
 .snapshot-result{margin-top:20px;padding-top:18px;border-top:1px solid #34343d}.snapshot-result h3{font-size:13px;margin:0}.snapshot-answer{font-size:12px;line-height:1.6;color:#d0ced9;margin:14px 0 0}
 .snapshot-current{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}.snapshot-current .field-help{margin:0;overflow-wrap:anywhere}.snapshot-current .secondary{flex:none}.snapshot-warning{font-size:12px;line-height:1.5;color:#f1d7a4;background:#332e26;border:1px solid #6a5741;border-radius:7px;padding:10px 12px;margin:12px 0 0}
 @media(max-width:560px){.card.snapshot-panel{padding:18px}.snapshot-panel .panel-heading{flex-wrap:wrap}.snapshot-selector,.snapshot-search-footer{align-items:stretch;flex-direction:column}.snapshot-selector .secondary,.snapshot-search-footer .submit{width:100%}.snapshot-actions{display:grid;width:100%}.snapshot-actions .btn{width:100%}}
+
+/* Keep input boundaries distinguishable against both the panel and input fill. */
+.domain-field select.select,.hr-fields select.select,.snapshot-selector select.select,
+textarea.textarea,.import-input,.import-file{border-color:#858692}
+textarea::placeholder{color:#a5a5b0}

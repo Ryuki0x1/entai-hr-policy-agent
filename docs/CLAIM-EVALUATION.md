@@ -22,3 +22,5 @@ An empty evidence list passes the structural quote check vacuously; it does not 
 5. Keep this review set separate from prompts and retrieval tuning. Repeat runs if estimating variable model behavior. Treat any model judge as fallible, record provider and cost, and validate it against these independent labels.
 
 This procedure has not yet been performed. The fixtures provide a reproducible starting point, not independent review or a reliability score.
+
+The [blinded reviewer worksheet](CLAIM-REVIEW-WORKSHEET.md) provides separate forms and frozen fictional source references for two independent reviewers. It uses development fixtures, not held-out model responses; completing it can assess agreement on those fixtures but cannot establish model accuracy.

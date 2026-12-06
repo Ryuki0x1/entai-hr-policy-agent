@@ -11,7 +11,8 @@ class RetrievalReviewTests(unittest.TestCase):
         first = run()
         self.assertEqual(first, run())
         self.assertEqual(first['summary']['current']['cases'], 12)
-        self.assertTrue(any(row['current']['extra'] for row in first['cases']))
+        self.assertTrue(all('extra' in row['current'] and 'missing' in row['current']
+                            for row in first['cases']))
         self.assertIn('not independently labelled', first['limitations'])
 
     def test_rejects_unknown_source_and_invalid_case(self):

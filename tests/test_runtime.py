@@ -26,6 +26,10 @@ class RuntimeTests(unittest.TestCase):
     def test_unknown_and_invalid_input(self):
         self.assertEqual(self.assistant.ask('cryptocurrency')['status'], 'no_evidence')
         for query in ['What is the adoption policy?',
+                      'How many volunteer leave days do we receive?',
+                      'What is the study leave allowance?',
+                      'What is the policy on volunteer time off?',
+                      'What is the leave for volunteering policy?',
                       'How many days of adoption leave are available per year?',
                       'How much adoption time off can I take?',
                       'How many days of leave are available for adoption?',
@@ -62,7 +66,9 @@ class RuntimeTests(unittest.TestCase):
             ('How many annual leave days and sick days are available?', {'annual-leave', 'sick-leave'}),
             ('What is annual leave and maternity allowance?', {'annual-leave', 'maternity-leave'}),
             ('What are the maternity weeks and annual leave days?', {'annual-leave', 'maternity-leave'}),
+            ('How many annual and volunteer leave days do I have?', {'annual-leave'}),
             ('What happens to remaining leave carryover?', {'annual-leave'}),
+            ('How do I schedule my scheduled leave with my manager?', {'annual-leave'}),
         ]:
             with self.subTest(question=question):
                 self.assertTrue(expected <= {p['id'] for p in self.assistant.ask(question)['evidence']})
@@ -98,6 +104,22 @@ class RuntimeTests(unittest.TestCase):
         for question, expected in cases:
             with self.subTest(question=question):
                 self.assertEqual({item['id'] for item in self.assistant.ask(question)['evidence']}, expected)
+
+    def test_generic_leave_for_manager_and_postposed_vacation(self):
+        result = self.assistant.ask('Can I submit leave for manager approval?')
+        self.assertIn('annual-leave', {item['id'] for item in result['evidence']})
+        self.assertNotIn('meals', {item['id'] for item in result['evidence']})
+        self.assertIn('annual-leave', {item['id'] for item in
+                                      self.assistant.ask('Can I take leave for vacation?')['evidence']})
+        self.assertEqual(self.assistant.ask('Can I take leave for volunteering?')['evidence'], [])
+
+    def test_unfamiliar_leave_type_can_match_its_own_title(self):
+        volunteer = {'id': 'volunteer', 'title': 'Volunteer leave',
+                     'text': 'Fictional volunteers may request two days of volunteer leave.',
+                     'source': 'fictional', 'version': 'demo'}
+        self.store.index_policies(load_hr_policies() + [volunteer])
+        result = self.assistant.ask('How many volunteer leave days do we receive?')
+        self.assertEqual({item['id'] for item in result['evidence']}, {'volunteer'})
 
     def test_document_instructions_are_only_quoted_data(self):
         self.store.index_policies([{'id': 'injected', 'title': 'Untrusted annual policy',

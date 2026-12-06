@@ -1,7 +1,7 @@
 """Offline labelled retrieval diagnostic; measures sources, not answer quality.
 
-The examples were authored after this revision by its developer, not by an
-independent human. Freeze this set for comparisons and disclose any later tuning.
+The examples were authored by a developer, not by an independent human. They
+subsequently informed retrieval tuning and are not a held-out benchmark.
 """
 import json
 import tempfile
@@ -58,7 +58,7 @@ def run(cases_path=CASES):
                            'cases': len(rows), 'missing_topic_no_hits': sum(not r[name]['retrieved'] for r in absent),
                            'missing_topic_cases': len(absent)}
     return {'summary': summaries, 'cases': rows,
-            'limitations': 'Developer-authored synthetic cases, not independently labelled. '
+            'limitations': 'Developer-authored synthetic cases used for tuning, not independently labelled. '
             'Source relevance is not answerability, claim support, safe abstention, or model accuracy.'}
 
 

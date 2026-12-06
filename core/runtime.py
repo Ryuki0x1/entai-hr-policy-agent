@@ -35,7 +35,7 @@ SYNONYMS = {
 }
 CANONICAL = {variant: canonical for canonical, variants in SYNONYMS.items() for variant in variants}
 EXPANDED_STOP_WORDS = STOP_WORDS | {'into', 'next', 'work', 'each', 'available', 'provided',
-                                    'happens', 'remaining', 'am'}
+                                    'happens', 'remaining', 'am', 'scheduled'}
 # Terms common to several policies do not identify a policy topic on their own.
 GENERIC_TITLE_TERMS = {'synthetic', 'sample', 'business', 'travel', 'cap', 'day',
                        'night', 'domestic', 'international', 'leave'}
@@ -60,6 +60,7 @@ def named_leave_types(question: str) -> set[str]:
     This is a narrow lexical hint, not an eligibility or entailment check.
     """
     question = re.sub(r'\btime\s+off\b', 'leave', question.casefold())
+    question = re.sub(r'\bvacation\b', 'annual', question)
     words = re.findall(r'[^\W_]+', question)
     categories = {'annual', 'sick', 'maternity', 'paternity', 'parental', 'adoption',
                   'bereavement', 'jury', 'military', 'compassionate', 'sabbatical'}
@@ -72,6 +73,11 @@ def named_leave_types(question: str) -> set[str]:
         if j >= 1 and words[j] == 'duty' and words[j - 1] == 'jury':
             named.add('jury')
             j -= 2
+        elif j >= 2 and words[j] not in categories and words[j - 1] in {'and', 'or'} and words[j - 2] in categories:
+            # "annual and volunteer leave" explicitly mentions annual leave,
+            # while the unfamiliar category is not mapped to any known policy.
+            named.add(words[j - 2])
+            j -= 3
         while j >= 0 and words[j] in categories | {'and', 'or'}:
             if words[j] in categories:
                 named.add(words[j])
@@ -96,6 +102,33 @@ def named_leave_types(question: str) -> set[str]:
                     and words[i + 1] in {'day', 'days', 'week', 'weeks', 'allowance', 'policy', 'policies', 'entitlement'}):
                 named.add(words[i])
     return named
+
+
+def other_leave_modifiers(question: str) -> set[str]:
+    """Find explicit unfamiliar modifiers immediately before leave.
+
+    Unknown qualifiers are only a conservative search hint; they are not an
+    exhaustive list of policy types and do not establish answerability.
+    """
+    question = re.sub(r'\btime\s+off\b', 'leave', question.casefold())
+    words = re.findall(r'[^\W_]+', question)
+    generic = EXPANDED_STOP_WORDS | {
+        'annual', 'sick', 'maternity', 'paternity', 'parental', 'adoption',
+        'bereavement', 'jury', 'military', 'compassionate', 'sabbatical',
+        'my', 'your', 'our', 'their', 'of', 'for', 'and', 'or', 'take',
+        'request', 'schedule', 'report', 'need', 'use', 'get', 'submit',
+        'paid', 'unpaid', 'remaining', 'unused', 'accrued', 'approved', 'scheduled',
+        'employee', 'employees', 'company', 'work', 'any', 'some', 'duty',
+        'manager', 'approval', 'vacation',
+    }
+    found = {words[i - 1] for i in range(1, len(words))
+             if words[i] == 'leave' and words[i - 1] not in generic}
+    # Only the immediate form "leave for <activity>" is interpreted here;
+    # broader clauses such as "leave to care for a sick child" are not.
+    for i in range(len(words) - 2):
+        if words[i:i + 2] == ['leave', 'for'] and words[i + 2] not in generic:
+            found.add(words[i + 2])
+    return found
 
 
 def keywords(text: str) -> set[str]:
@@ -147,16 +180,29 @@ class PolicyAssistant:
                        for item in candidates}
             distinct = set().union(*anchors.values()) if anchors else set()
             named_types = named_leave_types(query)
+            other_types = other_leave_modifiers(query)
             if len(distinct) >= 2:
                 matches = [item for item in candidates if item in matches or anchors[item['id']]]
             if named_types:
                 matches = [item for item in matches
                            if 'leave' not in keywords(item['title'] + ' ' + item['text'])
                            or named_types & keywords(item['title'] + ' ' + item['text'])]
+            elif other_types:
+                # An unfamiliar explicit category must not be answered using a
+                # different leave policy just because both contain "leave".
+                # Match its label in a title; this can miss generic titles.
+                matches = [item for item in matches
+                           if 'leave' not in keywords(item['title'] + ' ' + item['text'])
+                           or other_types & keywords(item['title'])]
+            generic_leave = 'leave' in terms and not named_types and not other_types and not distinct
+            if generic_leave:
+                # A generic leave question should not return unrelated travel
+                # policies merely because those policies mention managers.
+                matches = [item for item in matches if 'leave' in normalize(item['title'])]
             # When generic words yield several candidate policies, prefer those
             # with a specific title term in the question. If none has one,
             # avoid presenting a broad, unrelated bundle as supporting evidence.
-            if len(matches) >= 3:
+            if len(matches) >= 3 and not generic_leave:
                 specific = [item for item in matches
                             if terms & (normalize(item['title']) - GENERIC_TITLE_TERMS)]
                 matches = specific
