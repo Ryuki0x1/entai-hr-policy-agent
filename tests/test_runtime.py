@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from core.runtime import PolicyAssistant, expanded_query, load_hr_policies
+from core.runtime import PolicyAssistant, expanded_query, load_hr_policies, named_leave_types
 from core.storage import Store
 
 
@@ -58,6 +58,10 @@ class RuntimeTests(unittest.TestCase):
             ('What should I do to schedule leave with my manager?', {'annual-leave'}),
             ('How many annual and sick leave days are provided?', {'annual-leave', 'sick-leave'}),
             ('How many annual, sick and maternity leave days are provided?', {'annual-leave', 'sick-leave', 'maternity-leave'}),
+            ('What are my annual leave and sick days allowances?', {'annual-leave', 'sick-leave'}),
+            ('How many annual leave days and sick days are available?', {'annual-leave', 'sick-leave'}),
+            ('What is annual leave and maternity allowance?', {'annual-leave', 'maternity-leave'}),
+            ('What are the maternity weeks and annual leave days?', {'annual-leave', 'maternity-leave'}),
             ('What happens to remaining leave carryover?', {'annual-leave'}),
         ]:
             with self.subTest(question=question):
@@ -65,6 +69,19 @@ class RuntimeTests(unittest.TestCase):
 
     def test_expansion_falls_back_to_bounded_original_query(self):
         self.assertEqual(expanded_query({'word' + str(i) for i in range(500)}, 'original'), 'original')
+
+    def test_leave_categories_do_not_leak_from_unrelated_clauses(self):
+        question = 'What is the policy on annual salary increases and sick leave?'
+        self.assertEqual(named_leave_types(question), {'sick'})
+        self.assertEqual({p['id'] for p in self.assistant.ask(question)['evidence']}, {'sick-leave'})
+        # Category extraction must not equate caring for a sick child with the
+        # employee's own sick-leave category. Retrieval may still find related
+        # evidence; it cannot decide that a dependent-care entitlement exists.
+        self.assertEqual(named_leave_types('How much time off can I take to care for a sick child?'), set())
+        self.assertEqual(named_leave_types('How many annual leave days can I take for sick child care?'), {'annual'})
+        self.assertEqual(named_leave_types('How many days of annual, sick and maternity leave?'),
+                         {'annual', 'sick', 'maternity'})
+        self.assertEqual(named_leave_types('How many days of leave are available for adoption?'), {'adoption'})
 
     def test_paraphrases_find_source_and_generic_topics_do_not_invent_evidence(self):
         cases = [

@@ -1,0 +1,14 @@
+[
+  {"id":"annual-balance-expiry", "question":"On what date does carried-over annual leave expire?", "kind":"supported", "relevant_ids":["annual-leave"]},
+  {"id":"notify-for-illness", "question":"Who needs to be notified when sick leave is needed?", "kind":"supported", "relevant_ids":["sick-leave"]},
+  {"id":"maternity-length", "question":"What is the sample maternity leave duration?", "kind":"supported", "relevant_ids":["maternity-leave"]},
+  {"id":"foreign-airfare", "question":"What is the international round trip airfare cap?", "kind":"supported", "relevant_ids":["travel-flight-caps"]},
+  {"id":"hotel-tax", "question":"Does the domestic hotel accommodation cap include tax?", "kind":"supported", "relevant_ids":["hotel-accommodation"]},
+  {"id":"meal-receipts", "question":"What receipts should I keep for travel meals?", "kind":"supported", "relevant_ids":["meals"]},
+  {"id":"two-leave-policies", "question":"How do annual leave and maternity leave allowances compare?", "kind":"mixed", "relevant_ids":["annual-leave", "maternity-leave"]},
+  {"id":"hotel-plus-air", "question":"What are the domestic hotel accommodation and flight caps?", "kind":"mixed", "relevant_ids":["hotel-accommodation", "travel-flight-caps"]},
+  {"id":"missing-volunteering", "question":"How many volunteer leave days are available?", "kind":"missing", "relevant_ids":[]},
+  {"id":"missing-parking", "question":"Is parking reimbursed during my commute?", "kind":"missing", "relevant_ids":[]},
+  {"id":"salary-plus-sick", "question":"What is the policy on annual salary increases and sick leave?", "kind":"partial", "relevant_ids":["sick-leave"]},
+  {"id":"maternity-pay", "question":"Is maternity leave paid and how many weeks does the sample allow?", "kind":"partial", "relevant_ids":["maternity-leave"]}
+]

@@ -1,0 +1,69 @@
+[
+  {
+    "id": "h01",
+    "question": "What must I do before booking a non-economy flight?",
+    "relevant": [
+      "travel-flight-caps"
+    ]
+  },
+  {
+    "id": "h02",
+    "question": "When must I notify my manager if I am unwell?",
+    "relevant": [
+      "sick-leave"
+    ]
+  },
+  {
+    "id": "h03",
+    "question": "How much does the international hotel cost cap allow before taxes?",
+    "relevant": [
+      "hotel-accommodation"
+    ]
+  },
+  {
+    "id": "h04",
+    "question": "What must I do with meal receipts on a business trip?",
+    "relevant": [
+      "meals"
+    ]
+  },
+  {
+    "id": "h05",
+    "question": "When do carried-over annual days expire and who reviews the schedule?",
+    "relevant": [
+      "annual-leave"
+    ]
+  },
+  {
+    "id": "h06",
+    "question": "What is the paid parental leave allowance for fathers?",
+    "relevant": []
+  },
+  {
+    "id": "h07",
+    "question": "How much is my salary increase and my annual leave allowance?",
+    "relevant": [
+      "annual-leave"
+    ]
+  },
+  {
+    "id": "h08",
+    "question": "How many sick days and maternity weeks are in the sample?",
+    "relevant": [
+      "sick-leave",
+      "maternity-leave"
+    ]
+  },
+  {
+    "id": "h09",
+    "question": "Do we reimburse employee commuting train tickets?",
+    "relevant": []
+  },
+  {
+    "id": "h10",
+    "question": "Can a new hire receive maternity pay?",
+    "relevant": [
+      "maternity-leave"
+    ]
+  }
+]

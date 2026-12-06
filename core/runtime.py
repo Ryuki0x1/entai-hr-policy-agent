@@ -55,14 +55,47 @@ def expanded_query(terms: set[str], fallback: str) -> str:
 
 
 def named_leave_types(question: str) -> set[str]:
-    """Recognize a small list of leave categories; arbitrary modifiers are ignored."""
+    """Recognize leave categories near the word leave, not unrelated clauses.
+
+    This is a narrow lexical hint, not an eligibility or entailment check.
+    """
     question = re.sub(r'\btime\s+off\b', 'leave', question.casefold())
     words = re.findall(r'[^\W_]+', question)
     categories = {'annual', 'sick', 'maternity', 'paternity', 'parental', 'adoption',
                   'bereavement', 'jury', 'military', 'compassionate', 'sabbatical'}
-    # A category can occur before or after "leave", and several categories
-    # may share the word ("annual, sick and maternity leave").
-    return categories.intersection(words) if 'leave' in words else set()
+    named = set()
+    for i, word in enumerate(words):
+        if word != 'leave':
+            continue
+        # Walk coordinated category lists, including "jury duty leave".
+        j = i - 1
+        if j >= 1 and words[j] == 'duty' and words[j - 1] == 'jury':
+            named.add('jury')
+            j -= 2
+        while j >= 0 and words[j] in categories | {'and', 'or'}:
+            if words[j] in categories:
+                named.add(words[j])
+            j -= 1
+        # Narrow postposed form: "leave ... for adoption". Do not infer
+        # a sick-leave entitlement from "leave to care for a sick child".
+        after = words[i + 1:]
+        for j, following in enumerate(after):
+            if (following == 'for' and j + 1 < len(after) and after[j + 1] in categories
+                    and (j + 2 == len(after) or after[j + 2] in
+                         {'leave', 'day', 'days', 'week', 'weeks', 'allowance', 'policy', 'entitlement'})):
+                named.add(after[j + 1])
+    if named:
+        # A second policy can omit the repeated word "leave", as in
+        # "annual leave and sick days" or "annual leave and maternity allowance".
+        # Requiring a policy-like noun avoids treating "and sick child" as a
+        # separate sick-leave category.
+        for i in range(len(words) - 1):
+            connected = ((i > 0 and words[i - 1] in {'and', 'or'})
+                         or (i + 2 < len(words) and words[i + 2] in {'and', 'or'}))
+            if (connected and words[i] in categories
+                    and words[i + 1] in {'day', 'days', 'week', 'weeks', 'allowance', 'policy', 'policies', 'entitlement'}):
+                named.add(words[i])
+    return named
 
 
 def keywords(text: str) -> set[str]:
@@ -113,9 +146,9 @@ class PolicyAssistant:
             anchors = {item['id']: terms & (normalize(item['title']) - GENERIC_TITLE_TERMS)
                        for item in candidates}
             distinct = set().union(*anchors.values()) if anchors else set()
+            named_types = named_leave_types(query)
             if len(distinct) >= 2:
                 matches = [item for item in candidates if item in matches or anchors[item['id']]]
-            named_types = named_leave_types(query)
             if named_types:
                 matches = [item for item in matches
                            if 'leave' not in keywords(item['title'] + ' ' + item['text'])
