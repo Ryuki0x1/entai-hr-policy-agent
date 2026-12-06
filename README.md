@@ -4,7 +4,7 @@
 
 **A policy question, a traceable source, and a request ready for human review.**
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-333333?style=flat-square) ![LangGraph](https://img.shields.io/badge/Workflow-LangGraph-333333?style=flat-square) ![SQLite](https://img.shields.io/badge/Retrieval-SQLite%20FTS5-333333?style=flat-square) ![Gemini](https://img.shields.io/badge/Reasoning-Gemini%20optional-333333?style=flat-square) ![Demo](https://img.shields.io/badge/Data-fictional-333333?style=flat-square)
+[![Offline checks](https://github.com/Ryuki0x1/entai-hr-policy-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Ryuki0x1/entai-hr-policy-agent/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/Python-3.11%2B-333333?style=flat-square) ![LangGraph](https://img.shields.io/badge/Workflow-LangGraph-333333?style=flat-square) ![SQLite](https://img.shields.io/badge/Retrieval-SQLite%20FTS5-333333?style=flat-square) ![Gemini](https://img.shields.io/badge/Reasoning-Gemini%20optional-333333?style=flat-square) ![Demo](https://img.shields.io/badge/Data-fictional-333333?style=flat-square)
 
 [Explore the demo](#try-the-hr-demo) · [Workflow](#how-it-works) · [Evaluation](#evaluation) · [Use with your AI agent](#use-with-your-ai-agent)
 

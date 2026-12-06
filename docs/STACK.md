@@ -24,7 +24,7 @@ The first UI build made no API calls. On 2026-12-05 the user supplied a key and 
 
 ## Checks and remaining work
 
-59 tests and 12 retrieval regression cases passed locally, including fictional document preview/export, malformed answer evaluation, no-evidence handling, HTTP checks and reviewed HR request confirmation. Browser checks predate the retrieval update. See `HR-WORKFLOW.md` for tuning and challenge results; the retriever can return irrelevant evidence. Automated checks are not a full accessibility or mobile-device audit.
+81 tests and 12 retrieval regression cases passed locally, including fictional document preview/export, malformed answer evaluation, no-evidence handling, HTTP checks and reviewed HR request confirmation. A 390px policy lookup was checked in a browser; file selection and publication remain unverified in the browser. See `HR-WORKFLOW.md` for tuning results and independent probes; the retriever can return irrelevant evidence. These checks are not a full accessibility audit.
 
 Next improvements: exercise the live provider after configuration, add a labelled answer-quality dataset with incorrect-citation and contradictory-policy cases, measure retrieval precision and recall on paraphrases, then add a payload-bound review flow before model-proposed actions. The current citation check verifies source membership, not semantic support. Local HTTP serving is for development and has no account authentication or internet deployment hardening.
 
